@@ -12,11 +12,7 @@ This is a solution to the [Typing Speed Test challenge on Frontend Mentor](https
   - [Built with](#built-with)
   - [What I learned](#what-i-learned)
   - [Continued development](#continued-development)
-  - [Useful resources](#useful-resources)
 - [Author](#author)
-- [Acknowledgments](#acknowledgments)
-
-**Note: Delete this note and update the table of contents based on what sections you keep.**
 
 ## Overview
 
@@ -61,7 +57,7 @@ Users should be able to:
 
 This project was an excellent opportunity to practice complex state management in React and work with real-time calculations. Here are some key learnings
 
-1. Using useRef to capture final values
+#### 1. Using useRef to capture final values
 
 One challenge was ensuring the final WPM and accuracy values were captured correctly when the timer ended. Using refs solved this elegantly:
 
@@ -78,15 +74,18 @@ setFinalWpm(wpmRef.current);
 setFinalAccuracy(accuracyRef.current);
 };
 
-2. Real-time WPM calculation
-   Implementing the WPM calculation taught me about the standard formula (words = characters / 5):
-   const minutes = (60 - timeLeft) / 60;
-   const wordsTyped = correctChars / 5;
-   const calculatedWpm = minutes > 0 ? Math.round(wordsTyped / minutes) : 0;
-3. Character-by-character validation
-   Creating visual feedback for each typed character required careful state management:
-   {currentText.split("").map((char, index) => {
-   let className = "text-gray-500";
+#### 2. Real-time WPM calculation
+
+Implementing the WPM calculation taught me about the standard formula (words = characters / 5):
+const minutes = (60 - timeLeft) / 60;
+const wordsTyped = correctChars / 5;
+const calculatedWpm = minutes > 0 ? Math.round(wordsTyped / minutes) : 0;
+
+#### 3. Character-by-character validation
+
+Creating visual feedback for each typed character required careful state management:
+{currentText.split("").map((char, index) => {
+let className = "text-gray-500";
 
 if (index < userInput.length) {
 className = userInput[index] === char
@@ -97,21 +96,23 @@ className = userInput[index] === char
 return <span key={index} className={className}>{char}</span>;
 })}
 
-4. Custom hooks for separation of concerns
-   I created three custom hooks to organize the logic:
-   useTypingTest - Handles all typing test logic and state
-   usePersonalBest - Manages localStorage persistence for high scores
-   useDropdown - Provides reusable dropdown functionality with click-outside detection
+#### 4. Custom hooks for separation of concerns
 
-5. Conditional personal best updates
-   Learning to update the personal best only when the test completes (not during typing) required careful coordination between components:
-   // In usePersonalBest.js
-   useEffect(() => {
-   if (isTestComplete && currentWpm > personalBest && currentWpm > 0) {
-   setPersonalBest(currentWpm);
-   localStorage.setItem("personalBest", currentWpm.toString());
-   }
-   }, [isTestComplete, currentWpm, personalBest]);
+I created three custom hooks to organize the logic:
+useTypingTest - Handles all typing test logic and state
+usePersonalBest - Manages localStorage persistence for high scores
+useDropdown - Provides reusable dropdown functionality with click-outside detection
+
+#### 5. Conditional personal best updates
+
+Learning to update the personal best only when the test completes (not during typing) required careful coordination between components:
+// In usePersonalBest.js
+useEffect(() => {
+if (isTestComplete && currentWpm > personalBest && currentWpm > 0) {
+setPersonalBest(currentWpm);
+localStorage.setItem("personalBest", currentWpm.toString());
+}
+}, [isTestComplete, currentWpm, personalBest]);
 
 ### Continued development
 
