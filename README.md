@@ -36,8 +36,8 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://your-solution-url.com)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Solution URL: https://github.com/khatupham1996/Typing-Speed-Test?tab=readme-ov-file#acknowledgments
+- Live Site URL: https://typing-speed-test-phi-black.vercel.app/
 
 ## My process
 
